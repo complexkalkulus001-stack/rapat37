@@ -30,37 +30,10 @@
       overflow: hidden;
     }
 
-    /* --- NAVBAR --- */
-    nav {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      height: 60px;
-      background: var(--white);
-      border-bottom: 1px solid #e2e8f0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 20px;
-      z-index: 100;
-    }
-
-    .nav-brand { display: flex; align-items: center; gap: 10px; }
-
-    .logo-circle {
-      width: 36px; height: 36px;
-      background: var(--primary);
-      border-radius: 8px;
-      display: flex; align-items: center; justify-content: center;
-    }
-
-    .nav-title { font-weight: 700; font-size: 16px; }
-    .nav-subtitle { font-size: 11px; color: var(--text-muted); font-weight: 500; }
-
     /* --- LOADING SCREEN (Ikon 'S' + Dual Ring + Bar) --- */
     #loader {
       position: fixed;
-      inset: 60px 0 0 0;
+      inset: 0;
       display: flex; flex-direction: column;
       align-items: center; justify-content: center;
       background: var(--bg-light);
@@ -186,8 +159,8 @@
     /* --- IFRAME WRAPPER --- */
     #frame-wrapper {
       position: fixed;
-      top: 60px; left: 0;
-      width: 100%; height: calc(100% - 60px);
+      top: 0; left: 0;
+      width: 100%; height: 100%;
       background: var(--white);
     }
 
@@ -198,12 +171,13 @@
 
     /* --- FALLBACK UI --- */
     #fallback {
-      position: fixed; inset: 60px 0 0 0;
+      position: fixed; inset: 0;
       display: none;
       flex-direction: column;
       align-items: center; justify-content: center;
       padding: 24px; text-align: center;
       background: var(--bg-light);
+      z-index: 40;
     }
 
     .fallback-card {
@@ -233,27 +207,9 @@
       font-weight: 600; font-size: 15px;
     }
     .btn-primary:hover { background: var(--primary-dark); }
-
-    @media (max-width: 640px) {
-      .nav-subtitle { display: none; }
-    }
   </style>
 </head>
 <body>
-
-  <nav>
-    <div class="nav-brand">
-      <div class="logo-circle">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-          <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-        </svg>
-      </div>
-      <div>
-        <div class="nav-title">Sistem Digital</div>
-      </div>
-    </div>
-  </nav>
 
   <!-- LOADING SCREEN DENGAN IKON 'S' + DUAL RING -->
   <div id="loader">
@@ -261,7 +217,6 @@
       <div class="loader-ring ring-outer"></div>
       <div class="loader-ring ring-inner"></div>
       <div class="loader-logo">
-        <!-- GANTI URL INI DENGAN URL FAVICON 'S' ANDA -->
         <img src="https://drive.google.com/thumbnail?id=14xcsv24wMZCnBjSAKs6oWES98Fiaw2XF&sz=w512" alt="Logo S" />
       </div>
     </div>
@@ -273,7 +228,7 @@
     <iframe
       id="app"
       src="https://script.google.com/macros/s/AKfycbylUXj1ofh_dqCbyLDHzco_LUagafCTUKrrHu1hYKaxLvO1SRzxXiZvv-k6dLcVjpu8/exec"
-      title="Sistem Digital"
+      title="Absensi Digital"
       loading="eager"
       referrerpolicy="no-referrer-when-downgrade"
       allow="downloads; web-share"
